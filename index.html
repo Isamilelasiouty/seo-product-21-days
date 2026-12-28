@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEO and Product: 21 days</title>
+<meta name="claude:search" content="A 21-day study plan for beginner SEO and product management. Mark days done, open short facts for 19 topics, and test yourself with 20 interview questions. Simple English, made for phones, with a spaced repetition plan.">
+<style>
+:root{--bg:#f7f7f4;--card:#ffffff;--ink:#242622;--mut:#5d6158;--line:#d9dbd3;--acc:#4d6b3c;--on:#ffffff;--ok:#e6eddf;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1d19;--card:#252822;--ink:#eaece4;--mut:#adb1a5;--line:#3d4137;--acc:#a9c48f;--on:#1b1d19;--ok:#323d29;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1d19;--card:#252822;--ink:#eaece4;--mut:#adb1a5;--line:#3d4137;--acc:#a9c48f;--on:#1b1d19;--ok:#323d29;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Verdana,system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:1rem}
+h1{font-size:1.5rem;margin:.5rem 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;padding:.5rem 0}
+button{font:inherit;font-size:.9rem;padding:.55rem .3rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:.5rem;cursor:pointer}
+button[aria-pressed="true"]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:.6rem;margin:.5rem 0;padding:.7rem .9rem}
+details.done{background:var(--ok)}
+summary{cursor:pointer;font-weight:bold}
+ol{padding-left:1.4rem}li{margin:.35rem 0}
+a{color:var(--acc)}
+p.n{color:var(--mut)}
+progress{width:100%;accent-color:var(--acc)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap}
+</style></head><body><main>
+<h1>SEO and Product in 21 days</h1>
+<p class="n">30 minutes a day. First recall, then read, then answer.</p>
+<progress id="bar" max="21" value="0"></progress><div id="count" class="n"></div>
+<nav id="nav"></nav>
+<section id="view" aria-live="polite"></section>
+</main>
+<script>
+const G='https://developers.google.com/search/docs/',P='https://www.productplan.com/',A='https://www.atlassian.com/';
+const ORDER=`Crawl: Google finds and reads a page. Nothing works without it.
+Index: Google understands and saves the page. No index, no result.
+Rank: Google orders the results. This needs an index.
+Search intent: what the person really wants. Good pages answer it.
+Links and sitemaps: they help Google find pages.
+robots.txt and noindex: crawl control and index control are different.
+Helpful content and spam: they affect your ranking.
+User problem and research: the start of product work.
+Stakeholders and KPI: who cares, and how you measure.
+Backlog, criteria, sprint, launch: how the team builds.
+Crawl budget and filters: for big sites, so learn them last.`.split('\n');
+
+const T=[
+['How Search works',G+'fundamentals/how-search-works','Three steps: crawl, index, serve results.|Googlebot is Google’s crawler.|Not every page is crawled or indexed.|Canonical is the main page from similar pages.|You cannot pay Google for a higher organic rank.'],
+['robots.txt',G+'crawling-indexing/robots/intro','It tells crawlers which URLs they can access.|It mainly controls crawl traffic.|It does not safely hide a web page from Google.|A blocked URL can still show in results.|Use a password for private files.'],
+['noindex',G+'crawling-indexing/block-indexing','It tells Google not to show a page.|Put it in a meta tag or HTTP header.|Google must crawl the page to see it.|Do not block that page in robots.txt.|Google does not support noindex inside robots.txt.'],
+['Sitemaps',G+'crawling-indexing/sitemaps/overview','A list of important URLs and files.|It helps Google find pages.|It does not promise indexing.|It helps big sites and new sites.|A small, well-linked site may not need one.'],
+['Crawlable links',G+'crawling-indexing/links-crawlable','Google follows an a tag with href.|A script-only click may not work.|Use clear anchor text (the link words).|Link to your important pages.|Avoid “click here”.'],
+['Crawl budget',G+'crawling-indexing/large-site-managing-crawl-budget','The crawling Google can and wants to do.|Matters for very large or fast-changing sites.|Server health changes the crawl limit.|Popular, updated pages get more demand.|Remove duplicate and useless URLs.'],
+['Structured data',G+'appearance/structured-data/intro-structured-data','Code that explains page content.|Google recommends JSON-LD.|It can give rich results.|Rich results are not promised.|Data must match what users see.'],
+['Spam policies',G+'essentials/spam-policies','Spam tries to trick users or Google.|Cloaking: Google and users see different content.|Keyword stuffing: repeating words unnaturally.|Link spam: links made to change rankings.|Spam can lower or remove your site.'],
+['Core updates',G+'appearance/core-updates','Big changes to Google ranking.|They happen several times a year.|A drop does not always mean you broke a rule.|Wait until the update ends, then compare.|Improve content for people. No quick tricks.'],
+['E-commerce SEO',G+'specialty/ecommerce','Give each product a clear URL.|Link categories to products.|Add product structured data.|Merchant Center shares product data with Google.|All products should be reachable by links.'],
+['Faceted navigation','https://developers.google.com/crawling/docs/faceted-navigation','It means filters: color, size, price.|Filters can create a huge number of URLs.|This wastes crawling.|Block useless filter URLs in robots.txt.|A filter with no results should return 404.'],
+['Acceptance criteria',A+'work-management/project-management/acceptance-criteria','Conditions a feature must meet.|They must be clear.|They must be testable.|Write them before building.|One format: Given, When, Then.'],
+['Backlog',A+'agile/scrum/backlogs','An ordered list of work.|Most important items are at the top.|It comes from the roadmap and needs.|The product owner manages it.|The team reviews it often.'],
+['Sprint',A+'agile/scrum/sprints','A short, fixed time for work.|Often two weeks.|It has one clear goal.|It starts with sprint planning.|It ends with a review and a retrospective.'],
+['Product launch',P+'learn/product-launch/','Bring a product or feature to market.|Know your target users.|Set goals before launch.|Many teams work together.|Measure and learn after launch.'],
+['User research',P+'glossary/user-research/','Study users and their needs.|Qualitative: why people do things.|Quantitative: how many, how often.|Methods: interviews, surveys, usability tests.|It reduces guessing.'],
+['Product discovery',P+'glossary/product-discovery/','Decide what to build, and why.|Understand the problem first.|Test ideas with users.|Discovery reduces risk.|Delivery means building the product.'],
+['Stakeholders',P+'glossary/stakeholder/','People who affect the product or are affected.|Internal: team, sales, leaders.|External: customers, partners.|They can want different things.|Talk to them early and often.'],
+['KPI',P+'glossary/key-performance-indicator/','A number that shows progress to a goal.|It needs a target.|It needs a time.|Not every metric is a KPI.|Example: monthly organic sign-ups.']];
+
+const GROUPS={A:[0,4,3],B:[1,2,5],C:[6,7,8],D:[9,10],E:[15,16,17,18],F:[11,12,13,14]};
+// day: read groups | recall | 3 questions
+const DAYS=`A|The three steps of Search|What is crawling?|What is indexing?|What does a sitemap do?
+B|Group A, three facts|What does robots.txt control?|What does noindex do?|Who needs to care about crawl budget?
+A|All Group A facts|What is Googlebot?|What is a canonical?|What makes a link crawlable?
+BC|robots.txt and noindex difference|Why must Google crawl a noindex page?|What is JSON-LD?|What is cloaking?
+D|Three spam types|What are filters?|Why can they waste crawling?|How do categories help products?
+CE|What a core update is|Are rich results promised?|Who is a stakeholder?|What is a KPI?
+AD|Crawl, index, rank in your words|Can you pay for organic rank?|Does a sitemap promise indexing?|What status for an empty filter?
+BEF|Two research methods|What is a backlog?|What is a sprint?|What are acceptance criteria?
+|Draw Search from URL to result|Can a blocked URL show?|What is search intent?|What is discovery?
+CF|Given, When, Then|What is keyword stuffing?|Who manages the backlog?|When do you set launch goals?
+D|Five e-commerce and filter facts|What does Merchant Center do?|How do you block useless filters?|Why give a product a clear URL?
+E|Four topic names, then facts|Which research asks why?|Name one internal stakeholder.|Give one KPI.
+|Do self-test 1 to 10|Which answer was hard?|Why was it hard?|What is the correct fact?
+AF|Sprint meetings|How does Google find new pages?|What is anchor text?|What happens after launch?
+B|Two ways to add noindex|How do you protect private files?|Why not block and noindex together?|What changes crawl demand?
+|Do self-test 11 to 20|Which answer was hard?|Can you give an example?|Can you say it shorter?
+C|What to do after a traffic drop|What is link spam?|What must structured data match?|Should you use quick tricks?
+D|A good shop structure|What is faceted navigation?|What is its risk?|How can Google reach all products?
+E|Discovery and delivery|Why research users?|Why talk to stakeholders early?|What does a KPI need?
+|The “Memorise first” list|Crawl or index: what is the difference?|robots.txt or noindex: when?|Backlog or sprint: what is the difference?
+F|A feature from idea to launch|How do you pick work?|How do you know it is done?|How do you know it succeeded?`.split('\n').map(s=>s.split('|'));
+
+const TEST=`Can you explain how Google Search works?|Google crawls pages, indexes them, then serves useful results.
+A page is not on Google. What do you check?|robots.txt, noindex, server errors, links, canonical and quality. Use URL Inspection.
+What is the difference between robots.txt and noindex?|robots.txt controls crawling. noindex keeps a page out of results.
+You added noindex, but the page still shows. Why?|Google has not crawled it again, or robots.txt blocks it.
+What can a sitemap do, and not do?|It helps Google find URLs. It cannot promise indexing.
+What makes a link good for Google?|An a tag with href and clear anchor text.
+When do you care about crawl budget?|When a site is very large or changes very fast.
+Why would you add structured data?|To explain content and get possible rich results.
+Tell me two types of spam.|Cloaking and keyword stuffing. Link spam is another.
+Traffic fell after a core update. What do you do?|Wait for it to end. Compare pages and queries. Improve content for people.
+How do you help Google understand a shop?|Clear URLs, category links, product data and Merchant Center.
+Product filters create many URLs. What do you do?|Keep the useful filters. Block useless ones in robots.txt.
+What is search intent? Give an example.|The goal behind a search. “Buy running shoes” means the person wants to shop.
+How do you learn what users need?|Interviews, surveys, usability tests and data.
+What is product discovery?|Learning the problem and testing ideas before building.
+Two stakeholders disagree. What do you do?|Listen to both. Use the shared goal, user data and KPI. Explain the decision.
+Which KPI would you choose for SEO? Why?|Organic sign-ups, because they show business value.
+How do you order a backlog?|By user value, business goal, effort and risk.
+Write acceptance criteria for a login.|Given a registered user, when the email and password are correct, then the account opens.
+How do you plan and measure a launch?|Set users, goal, plan and KPI. Launch, measure, improve.`.split('\n').map(s=>s.split('|'));
+
+const $=id=>document.getElementById(id);
+let done=[];try{const s=JSON.parse(localStorage.getItem('days'));if(Array.isArray(s))done=s}catch(e){}
+const li=a=>'<ol>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+const link=i=>`<a href="${T[i][1]}" target="_blank" rel="noopener">${T[i][0]}</a>`;
+function progress(){$('bar').value=done.length;$('count').textContent=done.length+' of 21 days done'}
+const VIEWS={
+Days:()=>DAYS.map((d,i)=>{const [g,recall,...q]=d,n=i+1,ok=done.includes(n);
+ const read=g?[...g].map(k=>`<b>Group ${k}:</b> ${GROUPS[k].map(link).join(', ')}`).join('<br>'):'Only your weak facts.';
+ return `<details class="${ok?'done':''}" data-d="${n}"><summary>Day ${n}${ok?' ✓':''}</summary><p>Recall: ${recall}</p><p>${read}</p><p>Answer without looking:</p>${li(q)}<button data-done="${n}">${ok?'Mark not done':'Mark day done'}</button></details>`}).join('')+'<p class="n">Day 21: finish with the full self-test.</p>',
+Facts:()=>'<p class="n">Say the facts first. Then open. Topics 1 to 3 were checked on their pages. The others are from general knowledge, so check the link.</p>'+T.map((t,i)=>`<details><summary>${i+1}. ${t[0]}</summary>${li(t[2].split('|'))}<p>${link(i)}</p></details>`).join(''),
+First:()=>'<p class="n">Learn in this order. Search intent is extra: it is not in your 19 links.</p>'+li(ORDER),
+Test:()=>'<p class="n">Say your answer aloud. Then open.</p>'+TEST.map((t,i)=>`<details><summary>${i+1}. ${t[0]}</summary><p>${t[1]}</p></details>`).join('')
+};
+let now='Days';
+function show(){
+ $('nav').innerHTML=Object.keys(VIEWS).map(k=>`<button data-v="${k}" aria-pressed="${k===now}">${k}</button>`).join('');
+ $('view').innerHTML=VIEWS[now]();progress()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.v){now=b.dataset.v;show()}
+ if(b.dataset.done){const n=+b.dataset.done;done=done.includes(n)?done.filter(x=>x!==n):[...done,n];
+  try{localStorage.setItem('days',JSON.stringify(done))}catch(e){}
+  show();document.querySelector(`[data-d="${n}"]`).open=true}
+});
+show();
+</script></body></html>
